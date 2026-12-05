@@ -157,7 +157,7 @@ jobs:
       - name: Stop Gradle daemon
         if: ${{ always() }}
         shell: bash
-        run: ./scripts/env.py ./app/gradlew --stop
+        run: python scripts/env.py ./app/gradlew --stop
 
       - name: Upload build artifacts
         if: ${{ success() }}
@@ -189,7 +189,7 @@ jobs:
       - name: Stop Gradle daemon
         if: ${{ always() }}
         shell: bash
-        run: ./scripts/env.py ./app/gradlew --stop
+        run: python scripts/env.py ./app/gradlew --stop
 
   ci-success:
     name: Android TV CI
