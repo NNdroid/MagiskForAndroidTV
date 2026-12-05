@@ -144,7 +144,14 @@ def main() -> int:
     require(webui_js, "'/api/install/module'", "WebUI module upload frontend")
     require(webui_js, "'/api/install/patch'", "WebUI patch upload frontend")
 
-    require(ci_prop, "abiList=arm64-v8a", "CI ABI configuration")
+    abi_line = next((line for line in ci_prop.splitlines() if line.startswith("abiList=")), "")
+    configured_abis = set(abi_line.partition("=")[2].split(","))
+    expected_abis = {"arm64-v8a", "armeabi-v7a", "x86_64", "x86"}
+    if configured_abis != expected_abis:
+        raise AssertionError(
+            f"CI ABI configuration: expected {sorted(expected_abis)}, "
+            f"found {sorted(configured_abis)}"
+        )
 
     print("Android TV fork contract: OK")
     print("- Leanback-only launcher")
@@ -164,7 +171,7 @@ def main() -> int:
     print("- WebUI iOS-inspired liquid glass material and fallback")
     print("- WebUI browser module installation and image patching")
     print("- adaptive navigation rail with explicit D-pad focus wiring")
-    print("- arm64-v8a CI build")
+    print("- multi-ABI CI build: arm64-v8a, armeabi-v7a, x86_64, x86")
     return 0
 
 
