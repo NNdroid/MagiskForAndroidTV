@@ -54,10 +54,10 @@ This fork targets Android TV devices and requires the Android Leanback feature.
 The current fork CI builds artifacts with:
 
 ```properties
-abiList=arm64-v8a
+abiList=arm64-v8a,armeabi-v7a,x86_64,x86
 ```
 
-As a result, the automatically produced artifacts are intended primarily for **64-bit ARM Android TV devices**.
+The CI APKs bundle native binaries for **ARM64 (arm64-v8a), 32-bit ARM (armeabi-v7a), x86_64, and x86** Android TV devices. The experimental RISC-V target remains excluded because it is not part of the supported Android NDK ABI set.
 
 The application manifest intentionally exposes `LEANBACK_LAUNCHER` rather than the normal phone launcher entry.
 
@@ -128,12 +128,12 @@ This fork is built and tested by the repository's **Android TV Build** GitHub Ac
 The fork-specific CI performs:
 
 - Android TV contract validation
-- Ubuntu-based `arm64-v8a` native and application builds
+- Ubuntu-based native and application builds for `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`
 - Repository tests
 - Build artifact upload after a successful build
 - Optional custom JKS signing for trusted `master` and manual builds
 
-The CI intentionally does not run the upstream phone AVD matrix, x86 phone tests, macOS build matrix, or Windows build matrix because this fork targets Android TV and its automated artifacts are arm64-focused.
+The CI intentionally does not run the upstream phone AVD matrix, macOS build matrix, or Windows build matrix. Each debug and release APK is a multi-ABI package containing all four supported Android NDK ABIs.
 
 For **official Magisk releases**, use the upstream project:
 
